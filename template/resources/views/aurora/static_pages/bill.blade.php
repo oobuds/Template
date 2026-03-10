@@ -4,7 +4,7 @@
 <div class="container py-4 py-md-5">
     <nav aria-label="breadcrumb" class="mb-4">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ url('/') }}">{{ __('dujiaoka.home') }}</a></li>
+            <li class="breadcrumb-item"><a href="{{ url('/') }}">主页</a></li>
             <li class="breadcrumb-item active">{{ __('dujiaoka.confirm_order') }}</li>
         </ol>
     </nav>
@@ -13,17 +13,17 @@
         <div class="col-lg-8">
             <div class="aurora-section-card">
                 <h5 class="fw-semibold mb-4">
-                    <i class="bi bi-bag-check me-2"></i>{{ __('dujiaoka.order_details') }}
+                    <i class="bi bi-bag-check me-2"></i>订单详情
                 </h5>
 
                 <div class="table-responsive">
                     <table class="table aurora-table align-middle mb-0">
                         <thead>
                             <tr>
-                                <th>{{ __('dujiaoka.goods_name') }}</th>
-                                <th class="text-center">{{ __('dujiaoka.price') }}</th>
-                                <th class="text-center">{{ __('dujiaoka.quantity') }}</th>
-                                <th class="text-end">{{ __('order.fields.order_sn') }}</th>
+                                <th>商品</th>
+                                <th class="text-center">价格</th>
+                                <th class="text-center">数量</th>
+                                <th class="text-end">订单号</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -61,7 +61,7 @@
         <div class="col-lg-4">
             <div class="aurora-section-card aurora-sticky-sidebar">
                 <h5 class="fw-semibold mb-4">
-                    <i class="bi bi-receipt me-2"></i>{{ __('dujiaoka.order_summary') }}
+                    <i class="bi bi-receipt me-2"></i>订单汇总
                 </h5>
 
                 <div class="d-flex flex-column gap-3">

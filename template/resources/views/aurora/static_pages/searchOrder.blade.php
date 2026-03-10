@@ -6,9 +6,9 @@
         <div class="col-md-8 col-lg-6">
             <div class="text-center mb-4">
                 <h2 class="fw-bold">
-                    <i class="bi bi-search me-2"></i>{{ __('dujiaoka.order_search') }}
+                    <i class="bi bi-search me-2"></i>订单查询
                 </h2>
-                <p class="text-body-secondary">{{ __('dujiaoka.search_order_tips') }}</p>
+                <p class="text-body-secondary">注意：最多只能查询近10笔订单</p>
             </div>
 
             <div class="aurora-section-card">
@@ -35,15 +35,15 @@
                         <form action="{{ url('search-order-by-sn') }}" method="post">
                             {{ csrf_field() }}
                             <div class="mb-3">
-                                <label class="form-label fw-medium">{{ __('order.fields.order_sn') }}</label>
+                                <label class="form-label fw-medium">订单号</label>
                                 <input type="text" class="form-control aurora-input" name="order_sn" required
-                                       placeholder="{{ __('dujiaoka.order_sn_placeholder') }}">
+                                       placeholder="请输入订单编号">
                             </div>
                             <div class="d-flex gap-2">
                                 <button class="btn aurora-btn-primary flex-grow-1" type="submit">
                                     <i class="bi bi-search me-1"></i>{{ __('dujiaoka.search_now') }}
                                 </button>
-                                <button type="reset" class="btn btn-outline-secondary">{{ __('dujiaoka.reset') }}</button>
+                                <button type="reset" class="btn btn-outline-secondary">重置</button>
                             </div>
                         </form>
                     </div>
@@ -52,22 +52,22 @@
                         <form action="{{ url('search-order-by-email') }}" method="post">
                             {{ csrf_field() }}
                             <div class="mb-3">
-                                <label class="form-label fw-medium">{{ __('dujiaoka.email') }}</label>
+                                <label class="form-label fw-medium">邮箱</label>
                                 <input type="email" class="form-control aurora-input" name="email" required
-                                       placeholder="{{ __('dujiaoka.email_placeholder') }}">
+                                       placeholder="请输入邮箱">
                             </div>
                             @if(dujiaoka_config_get('is_open_search_pwd', \App\Models\BaseModel::STATUS_CLOSE) == \App\Models\BaseModel::STATUS_OPEN)
                             <div class="mb-3">
                                 <label class="form-label fw-medium">{{ __('order.fields.search_pwd') }}</label>
                                 <input type="password" class="form-control aurora-input" name="search_pwd" required
-                                       placeholder="{{ __('dujiaoka.search_password_placeholder') }}">
+                                       placeholder="请输入查询密码">
                             </div>
                             @endif
                             <div class="d-flex gap-2">
                                 <button class="btn aurora-btn-primary flex-grow-1" type="submit">
                                     <i class="bi bi-search me-1"></i>{{ __('dujiaoka.search_now') }}
                                 </button>
-                                <button type="reset" class="btn btn-outline-secondary">{{ __('dujiaoka.reset') }}</button>
+                                <button type="reset" class="btn btn-outline-secondary">重置</button>
                             </div>
                         </form>
                     </div>
@@ -77,7 +77,7 @@
                             {{ csrf_field() }}
                             <div class="text-center py-4">
                                 <i class="bi bi-browser-chrome display-4 text-body-secondary mb-3 d-block"></i>
-                                <p class="text-body-secondary mb-4">{{ __('dujiaoka.browser_search_tips') }}</p>
+                                <p class="text-body-secondary mb-4">通过浏览器缓存查询您的最近订单</p>
                                 <button class="btn aurora-btn-primary" type="submit">
                                     <i class="bi bi-search me-1"></i>{{ __('dujiaoka.search_now') }}
                                 </button>

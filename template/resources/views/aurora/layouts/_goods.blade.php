@@ -1,25 +1,27 @@
 <div class="col product-item">
     <div class="aurora-card h-100">
         <div class="aurora-card-img-wrapper">
-            @if($goods['type'] == \App\Models\Goods::AUTOMATIC_DELIVERY)
-                <span class="aurora-badge aurora-badge-auto">
-                    <i class="bi bi-lightning-fill"></i> {{ __('dujiaoka.automatic_delivery') }}
-                </span>
-            @else
-                <span class="aurora-badge aurora-badge-manual">
-                    <i class="bi bi-person-fill"></i> {{ __('dujiaoka.manual_processing') }}
-                </span>
-            @endif
+            <div class="aurora-badge-group">
+                @if($goods['type'] == \App\Models\Goods::AUTOMATIC_DELIVERY)
+                    <span class="aurora-badge aurora-badge-auto">
+                        <i class="bi bi-lightning-fill"></i> 自动发货
+                    </span>
+                @else
+                    <span class="aurora-badge aurora-badge-manual">
+                        <i class="bi bi-person-fill"></i> 人工发货
+                    </span>
+                @endif
 
-            @if($goods['in_stock'] <= 0)
-                <span class="aurora-badge aurora-badge-sold-out">
-                    {{ __('dujiaoka.sold_out') }}
-                </span>
-            @endif
+                @if($goods['in_stock'] <= 0)
+                    <span class="aurora-badge aurora-badge-sold-out">
+                        缺货
+                    </span>
+                @endif
+            </div>
 
             <a href="@if($goods['in_stock'] > 0){{ url("/buy/{$goods['id']}") }}@else javascript:void(0); @endif"
                class="aurora-card-img-link"
-               @if($goods['in_stock'] <= 0) onclick="auroraToast('{{ __('dujiaoka.prompt.inventory_shortage') }}', 'warning');" @endif>
+               @if($goods['in_stock'] <= 0) onclick="auroraToast('商品库存不足，请联系客服补货', 'warning');" @endif>
                 <img src="{{ picture_ulr($goods['picture']) }}" alt="{{ $goods['gd_name'] }}" class="aurora-card-img" loading="lazy">
             </a>
         </div>
@@ -27,7 +29,7 @@
         <div class="aurora-card-body">
             <a href="@if($goods['in_stock'] > 0){{ url("/buy/{$goods['id']}") }}@else javascript:void(0); @endif"
                class="aurora-card-title"
-               @if($goods['in_stock'] <= 0) onclick="auroraToast('{{ __('dujiaoka.prompt.inventory_shortage') }}', 'warning');" @endif>
+               @if($goods['in_stock'] <= 0) onclick="auroraToast('商品库存不足，请联系客服补货', 'warning');" @endif>
                 {{ $goods['gd_name'] }}
             </a>
 

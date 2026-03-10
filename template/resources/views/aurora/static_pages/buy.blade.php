@@ -4,7 +4,7 @@
 <div class="container py-4 py-md-5">
     <nav aria-label="breadcrumb" class="mb-4">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ url('/') }}">{{ __('dujiaoka.home') }}</a></li>
+            <li class="breadcrumb-item"><a href="{{ url('/') }}">主页</a></li>
             <li class="breadcrumb-item active">{{ $gd_name }}</li>
         </ol>
     </nav>
@@ -24,11 +24,11 @@
 
                 <div class="d-flex flex-wrap gap-2 mb-3">
                     @if($type == \App\Models\Goods::AUTOMATIC_DELIVERY)
-                        <span class="badge aurora-badge-auto"><i class="bi bi-lightning-fill"></i> {{ __('dujiaoka.automatic_delivery') }}</span>
+                        <span class="badge aurora-badge-auto"><i class="bi bi-lightning-fill"></i> 自动发货</span>
                     @else
-                        <span class="badge aurora-badge-manual"><i class="bi bi-person-fill"></i> {{ __('dujiaoka.manual_processing') }}</span>
+                        <span class="badge aurora-badge-manual"><i class="bi bi-person-fill"></i> 人工发货</span>
                     @endif
-                    <span class="badge aurora-badge-stock"><i class="bi bi-box-seam"></i> {{ __('dujiaoka.inventory') }}: {{ $in_stock }}</span>
+                    <span class="badge aurora-badge-stock"><i class="bi bi-box-seam"></i> 库存: {{ $in_stock }}</span>
                 </div>
 
                 <div class="aurora-price-block mb-4">
@@ -40,11 +40,11 @@
 
                 @if(!empty($wholesale_price_cnf) && is_array($wholesale_price_cnf))
                 <div class="aurora-wholesale mb-3">
-                    <small class="text-body-secondary d-block mb-2"><i class="bi bi-tag"></i> {{ __('dujiaoka.wholesale_price') }}:</small>
+                    <small class="text-body-secondary d-block mb-2"><i class="bi bi-tag"></i> 批发价:</small>
                     <div class="d-flex flex-wrap gap-2">
                         @foreach($wholesale_price_cnf as $ws)
                         <span class="badge aurora-badge-wholesale">
-                            {{ __('dujiaoka.by_amount') }}{{ $ws['number'] }}{{ __('dujiaoka.or_the_above') }}：{{ $ws['price'] }}{{ __('dujiaoka.money_symbol') }}/{{ __('dujiaoka.each') }}
+                            {{ __('dujiaoka.by_amount') }}{{ $ws['number'] }}{{ __('dujiaoka.or_the_above') }}，{{ __('dujiaoka.each') }}：{{ $ws['price'] }}{{ __('dujiaoka.money_symbol') }}
                         </span>
                         @endforeach
                     </div>
@@ -66,7 +66,7 @@
                             {{ __('dujiaoka.email') }} <span class="text-danger">*</span>
                         </label>
                         <input type="email" class="form-control aurora-input" name="email" id="email" required
-                               placeholder="{{ __('dujiaoka.email_placeholder') }}">
+                               placeholder="请输入电子邮箱">
                     </div>
 
                     @if(dujiaoka_config_get('is_open_search_pwd') == \App\Models\Goods::STATUS_OPEN)
@@ -75,7 +75,7 @@
                             {{ __('dujiaoka.search_password') }} <span class="text-danger">*</span>
                         </label>
                         <input type="text" class="form-control aurora-input" id="search_pwd" name="search_pwd" required
-                               placeholder="{{ __('dujiaoka.search_password_placeholder') }}">
+                               placeholder="查询订单时需要用到">
                     </div>
                     @endif
 
@@ -96,7 +96,7 @@
                     <div class="mb-3">
                         <label for="coupon" class="form-label fw-medium">{{ __('dujiaoka.coupon_code') }}</label>
                         <input type="text" class="form-control aurora-input" id="coupon" name="coupon_code"
-                               placeholder="{{ __('dujiaoka.coupon_code_placeholder') }}">
+                               placeholder="请输入优惠码（可选）">
                     </div>
                     @endif
 
@@ -126,7 +126,7 @@
                     </div>
 
                     <div class="d-flex align-items-center gap-3 mb-4">
-                        <label class="form-label fw-medium mb-0">{{ __('dujiaoka.quantity') }}:</label>
+                        <label class="form-label fw-medium mb-0">数量:</label>
                         <div class="aurora-quantity">
                             <button type="button" class="aurora-qty-btn" onclick="changeQty(-1)">
                                 <i class="bi bi-dash"></i>

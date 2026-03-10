@@ -9,7 +9,7 @@
             <div class="aurora-search-wrapper mx-auto" style="max-width: 520px;">
                 <div class="input-group">
                     <span class="input-group-text border-0 bg-transparent"><i class="bi bi-search"></i></span>
-                    <input type="search" class="form-control border-0 shadow-none quicksearch" placeholder="{{ __('dujiaoka.search_goods_placeholder') }}">
+                    <input type="search" class="form-control border-0 shadow-none quicksearch" placeholder="搜索商品...">
                     <button class="btn btn-link text-body-secondary clear-search-btn d-none" type="button">
                         <i class="bi bi-x-lg"></i>
                     </button>
@@ -65,11 +65,11 @@
 @section('js')
 <script>
 $(function() {
-    const $input = $(".quicksearch");
-    const $clearBtn = $(".clear-search-btn");
+    var $input = $(".quicksearch");
+    var $clearBtn = $(".clear-search-btn");
 
     function doSearch() {
-        const val = $.trim($input.val()).toLowerCase();
+        var val = $.trim($input.val()).toLowerCase();
         if (val) {
             $clearBtn.removeClass("d-none");
             $(".product-item").hide().filter(function() {

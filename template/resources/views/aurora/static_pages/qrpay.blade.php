@@ -38,7 +38,7 @@
 
                 <div class="mt-3">
                     <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
-                    <small class="text-body-secondary">{{ __('dujiaoka.waiting_for_payment') }}...</small>
+                    <small class="text-body-secondary">等待支付中...</small>
                 </div>
             </div>
         </div>

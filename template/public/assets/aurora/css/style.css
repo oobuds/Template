@@ -253,16 +253,24 @@ a {
 }
 
 /* ---- Badges ---- */
-.aurora-badge {
+.aurora-badge-group {
     position: absolute;
     top: 0.75rem;
     left: 0.75rem;
     z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.aurora-badge {
+    position: static;
     font-size: 0.7rem;
     font-weight: 600;
     padding: 0.3rem 0.6rem;
     border-radius: 6px;
     backdrop-filter: blur(8px);
+    white-space: nowrap;
 }
 
 .aurora-badge-auto {
@@ -276,10 +284,6 @@ a {
 }
 
 .aurora-badge-sold-out {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    left: auto;
     background: rgba(239, 68, 68, 0.9);
     color: #fff;
 }

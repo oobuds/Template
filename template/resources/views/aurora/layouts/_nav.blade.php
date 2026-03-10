@@ -18,17 +18,17 @@
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
                         <li class="nav-item">
                             <a class="nav-link @if(\Illuminate\Support\Facades\Request::url() == url('/')) active @endif" href="/">
-                                <i class="bi bi-house me-1"></i>{{ __('dujiaoka.home') }}
+                                <i class="bi bi-house me-1"></i>主页
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link @if(\Illuminate\Support\Facades\Request::url() == url('order-search')) active @endif" href="/order-search">
-                                <i class="bi bi-search me-1"></i>{{ __('dujiaoka.order_search') }}
+                                <i class="bi bi-search me-1"></i>订单查询
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#noticeModal">
-                                <i class="bi bi-megaphone me-1"></i>{{ __('dujiaoka.site_announcement') }}
+                                <i class="bi bi-megaphone me-1"></i>公告
                             </a>
                         </li>
                         <li class="nav-item ms-lg-2">
@@ -57,7 +57,7 @@
                     </div>
                 </div>
                 <div class="modal-footer border-0">
-                    <button type="button" class="btn aurora-btn-primary" data-bs-dismiss="modal">{{ __('dujiaoka.i_see') }}</button>
+                    <button type="button" class="btn aurora-btn-primary" data-bs-dismiss="modal">{{ __('dujiaoka.close') }}</button>
                 </div>
             </div>
         </div>

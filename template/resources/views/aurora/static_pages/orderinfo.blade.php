@@ -4,8 +4,8 @@
 <div class="container py-4 py-md-5">
     <nav aria-label="breadcrumb" class="mb-4">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ url('/') }}">{{ __('dujiaoka.home') }}</a></li>
-            <li class="breadcrumb-item active">{{ __('dujiaoka.order_details') }}</li>
+            <li class="breadcrumb-item"><a href="{{ url('/') }}">主页</a></li>
+            <li class="breadcrumb-item active">订单详情</li>
         </ol>
     </nav>
 
@@ -33,23 +33,23 @@
                         @endswitch
                     </div>
                     <div class="flex-grow-1">
-                        <div class="small text-body-secondary mb-1">{{ __('order.fields.order_sn') }}: <code>{{ $order['order_sn'] }}</code></div>
+                        <div class="small text-body-secondary mb-1">订单号: <code>{{ $order['order_sn'] }}</code></div>
                         <div class="d-flex align-items-center gap-2">
                             <span class="fw-semibold">
                                 @switch($order['status'])
-                                    @case(\App\Models\Order::STATUS_EXPIRED) {{ __('dujiaoka.status_expired') }} @break
-                                    @case(\App\Models\Order::STATUS_WAIT_PAY) {{ __('dujiaoka.status_wait_pay') }} @break
-                                    @case(\App\Models\Order::STATUS_PENDING) {{ __('dujiaoka.status_pending') }} @break
-                                    @case(\App\Models\Order::STATUS_PROCESSING) {{ __('dujiaoka.status_processed') }} @break
-                                    @case(\App\Models\Order::STATUS_COMPLETED) {{ __('dujiaoka.status_completed') }} @break
-                                    @case(\App\Models\Order::STATUS_FAILURE) {{ __('dujiaoka.status_failed') }} @break
-                                    @case(\App\Models\Order::STATUS_ABNORMAL) {{ __('dujiaoka.status_abnormal') }} @break
-                                    @default {{ __('dujiaoka.status_unknown') }}
+                                    @case(\App\Models\Order::STATUS_EXPIRED) 已过期 @break
+                                    @case(\App\Models\Order::STATUS_WAIT_PAY) 待支付 @break
+                                    @case(\App\Models\Order::STATUS_PENDING) 待处理 @break
+                                    @case(\App\Models\Order::STATUS_PROCESSING) 已处理 @break
+                                    @case(\App\Models\Order::STATUS_COMPLETED) 已完成 @break
+                                    @case(\App\Models\Order::STATUS_FAILURE) 已失败 @break
+                                    @case(\App\Models\Order::STATUS_ABNORMAL) 状态异常 @break
+                                    @default 未知状态
                                 @endswitch
                             </span>
                             @if($order['status'] == \App\Models\Order::STATUS_WAIT_PAY)
                                 <a href="{{ url('/bill/'.$order['order_sn']) }}" class="btn btn-sm aurora-btn-primary">
-                                    <i class="bi bi-credit-card me-1"></i>{{ __('dujiaoka.repay') }}
+                                    <i class="bi bi-credit-card me-1"></i>重新支付
                                 </a>
                             @endif
                         </div>
@@ -58,29 +58,29 @@
 
                 <div class="aurora-order-details">
                     <div class="aurora-detail-row">
-                        <span class="aurora-detail-label">{{ __('dujiaoka.goods_name') }}</span>
+                        <span class="aurora-detail-label">商品名称</span>
                         <span class="aurora-detail-value">{{ $order['title'] }} x {{ $order['buy_amount'] }}</span>
                     </div>
                     <div class="aurora-detail-row">
-                        <span class="aurora-detail-label">{{ __('order.fields.created_at') }}</span>
+                        <span class="aurora-detail-label">下单时间</span>
                         <span class="aurora-detail-value">{{ $order['created_at'] }}</span>
                     </div>
                     <div class="aurora-detail-row">
-                        <span class="aurora-detail-label">{{ __('order.fields.email') }}</span>
+                        <span class="aurora-detail-label">下单邮箱</span>
                         <span class="aurora-detail-value">{{ $order['email'] }}</span>
                     </div>
                     <div class="aurora-detail-row">
-                        <span class="aurora-detail-label">{{ __('order.fields.type') }}</span>
+                        <span class="aurora-detail-label">订单类型</span>
                         <span class="aurora-detail-value">
                             @if($order['type'] == \App\Models\Order::AUTOMATIC_DELIVERY)
-                                {{ __('goods.fields.automatic_delivery') }}
+                                自动发货
                             @else
-                                {{ __('goods.fields.manual_processing') }}
+                                人工发货
                             @endif
                         </span>
                     </div>
                     <div class="aurora-detail-row">
-                        <span class="aurora-detail-label">{{ __('order.fields.actual_price') }}</span>
+                        <span class="aurora-detail-label">订单总价</span>
                         <span class="aurora-detail-value fw-semibold">{{ __('dujiaoka.money_symbol') }}{{ $order['actual_price'] }}</span>
                     </div>
                     <div class="aurora-detail-row">
@@ -91,11 +91,11 @@
 
                 @if(!empty($order['info']))
                 <div class="aurora-carmi-section mt-4">
-                    <h6 class="fw-semibold mb-3"><i class="bi bi-key me-2"></i>{{ __('dujiaoka.card_secret') }}</h6>
+                    <h6 class="fw-semibold mb-3"><i class="bi bi-key me-2"></i>卡密信息</h6>
                     @php $textareaID = "kami-{$index}"; @endphp
                     <textarea class="form-control aurora-input mb-3" id="{{ $textareaID }}" rows="4" readonly>{{ $order['info'] }}</textarea>
                     <button type="button" class="btn aurora-btn-primary w-100 aurora-copy-btn" data-copy-from="#{{ $textareaID }}">
-                        <i class="bi bi-clipboard me-2"></i>{{ __('dujiaoka.copy_card_secret') }}
+                        <i class="bi bi-clipboard me-2"></i>复制卡密信息
                     </button>
                 </div>
                 @endif
